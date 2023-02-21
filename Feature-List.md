@@ -22,6 +22,6 @@
 ## Bonus: User Settings
 * Allow users to change their profile information
 ## Bonus: Search Bar
-* Allow logged-in and logged-out users to search for recipes and website elements easier and quicker 
+* Allow logged-in and logged-out users to have quick and easy searches for recipes and other website elements
 ## Bonus: Cooking Articles
 * Allow users to browse and create fun articles about cooking
