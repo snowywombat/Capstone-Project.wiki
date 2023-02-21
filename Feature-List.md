@@ -10,7 +10,7 @@
 * Update a review
 * Delete a review
 ## Tags (3rd Feature)
-* Tags section under a single recipe
+* Tags section for each recipe page
 * Add a tag
 * Update a tag
 * Delete a tag
