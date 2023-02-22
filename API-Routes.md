@@ -71,6 +71,7 @@ Returns the details of a recipe specified by its id.
     "measurementNum": 2,
     "measurementType": "cups",
     "description": "diced carrots",
+    }
    ]
   "preparation": [
     {
