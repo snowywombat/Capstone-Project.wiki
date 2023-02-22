@@ -76,17 +76,7 @@ Returns the details of a recipe specified by its id.
   "preparation": [
     {
     "id": 1,
-    "description": "Start by cooking the rice. Rinse 1 cup of rice in cold water and drain. In a pot, add 1 ½ cups of water and the rice. Bring to a boil, then reduce the heat to low and cover. Cook for 18-20 minutes or until the water is absorbed and the rice is tender.
-Once the rice is cooked, transfer it to a large bowl and fluff it with a fork to separate the grains.
-In a large pan or wok, heat 2 tablespoons of oil over medium-high heat. Add diced onions and cook until they are soft and translucent.
-Add minced garlic and cook for another 30 seconds.
-Add your choice of protein (chicken, shrimp, beef, or tofu) and cook until it is no longer pink.
-Push the protein to one side of the pan and add beaten eggs to the other side. Scramble the eggs until cooked, then mix them with the protein.
-Add diced vegetables (carrots, peas, corn, bell peppers, and/or green onions) and cook until they are tender.
-Add the cooked rice to the pan and stir to combine with the vegetables and protein.
-Add soy sauce, oyster sauce, and sesame oil to the pan, stirring until the rice is evenly coated and the ingredients are well combined.
-Continue to stir-fry the rice for a few more minutes until it is heated through and slightly crispy.
-Serve hot, garnished with fresh herbs like cilantro or parsley, and enjoy!",
+    "description": "Start by cooking the rice. Rinse 1 cup of rice in cold water and drain. In a pot, add 1 ½ cups of water and the rice. Bring to a boil, then reduce the heat to low and cover. Cook for 18-20 minutes or until the water is absorbed and the rice is tender. Once the rice is cooked, transfer it to a large bowl and fluff it with a fork to separate the grains. In a large pan or wok, heat 2 tablespoons of oil over medium-high heat. Add diced onions and cook until they are soft and translucent. Add minced garlic and cook for another 30 seconds. Add your choice of protein (chicken, shrimp, beef, or tofu) and cook until it is no longer pink. Push the protein to one side of the pan and add beaten eggs to the other side. Scramble the eggs until cooked, then mix them with the protein. Add diced vegetables (carrots, peas, corn, bell peppers, and/or green onions) and cook until they are tender. Add the cooked rice to the pan and stir to combine with the vegetables and protein. Add soy sauce, oyster sauce, and sesame oil to the pan, stirring until the rice is evenly coated and the ingredients are well combined. Continue to stir-fry the rice for a few more minutes until it is heated through and slightly crispy. Serve hot, garnished with fresh herbs like cilantro or parsley, and enjoy!",
     }
    ]
 }
