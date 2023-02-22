@@ -70,7 +70,7 @@ Returns the details of a recipe specified by its id.
     "servingsNum": 8,
     "measurementNum": 2,
     "measurementType": "cups",
-    "description": "diced carrots"
+    "description": "diced carrots",
    ]
   "preparation": [
     {
