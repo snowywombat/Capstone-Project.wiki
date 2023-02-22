@@ -340,6 +340,8 @@ Create and return a new review for a recipe specified by id.
         "userId": 1,
         "recipeId": 1,
         "review": "This was a delicious recipe to make.",
+        "stars": 5,
+        "location": "Los Angeles, CA",
         "createdAt": "08/11/2021"
       }
     ]
@@ -405,6 +407,8 @@ Update and return an existing review.
         "userId": 1,
         "recipeId": 1,
         "review": "This was a delicious recipe to make.",
+        "stars": 5,
+        "location": "Los Angeles, CA",
         "createdAt": "08/11/2021"
       }
     ]
