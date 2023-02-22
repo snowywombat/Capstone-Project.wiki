@@ -20,24 +20,24 @@ Returns all the recipes
     "Recipes": [
       {
         "id": 1,
-        "user_id": 1,
+        "userId": 1,
         "name": "Fried Rice",
         "description": "This easy-to-follow recipe combines tender chicken, fragrant herbs and spices, and colorful veggies into a delicious one-pan meal. Perfectly balanced and packed with flavor, it's sure to become a family favorite.",
-        "imgUrl": "img.url",
+        "imgUrl": "image url",
         "createdAt": "05/27/2021"
       }
     ]
   }
 ```
 
-### - Get details of a photo by id
+### - Get details of a recipe by id
 
-Returns the details of a spot specified by its id.
+Returns the details of a recipe specified by its id.
 
 - Require Authentication: false
 - Request
   - Method: GET
-  - URL: /api/photos/:photoId
+  - URL: /api/recipes/:recipeId
   - Body: none
 - Successful Response
   - Status Code: 200
@@ -48,33 +48,49 @@ Returns the details of a spot specified by its id.
 ```json
 {
   "id": 1,
-  "user_id": 1,
-  "title": "DogsAndCats",
-  "description": "nice animals",
-  "city": "Los Angeles",
-  "state": "California",
-  "img_url": "!!REPLACE WITH S3 BUCKET!!",
-  "created_at": "02/02/2023",
+  "userId": 1,
+  "name": "Fried Rice",
+  "description": "This easy-to-follow recipe combines tender chicken, fragrant herbs and spices, and colorful veggies into a delicious one-pan meal. Perfectly balanced and packed with flavor, it's sure to become a family favorite.",
+  "imgUrl": "image url",
+  "createdAt": "05/27/2021",
   "user": { 
      "id": 1,
-     "username": "Henry"
+     "firstName": "Jane",
+     "lastName": "Doe",
    },
-  "comments": [
+  "kitchenware": [
      {
      "id": 1,
-     "comment": "nice pic!"
+     "name": "bowl",
      }
-   ],
-  "tags": [
-     {     
-     "id": 1,
-     "tag_name": "splendid"
-     }
+   ]
+  "ingredients": [
+    {
+    "id": 1,
+    "servingsNum": 8,
+    "measurementNum": 2,
+    "measurementType": "cups",
+    "description": "diced carrots"
+   ]
+  "preparation": [
+    {
+    "id": 1,
+    "description": "Start by cooking the rice. Rinse 1 cup of rice in cold water and drain. In a pot, add 1 ½ cups of water and the rice. Bring to a boil, then reduce the heat to low and cover. Cook for 18-20 minutes or until the water is absorbed and the rice is tender.
+Once the rice is cooked, transfer it to a large bowl and fluff it with a fork to separate the grains.
+In a large pan or wok, heat 2 tablespoons of oil over medium-high heat. Add diced onions and cook until they are soft and translucent.
+Add minced garlic and cook for another 30 seconds.
+Add your choice of protein (chicken, shrimp, beef, or tofu) and cook until it is no longer pink.
+Push the protein to one side of the pan and add beaten eggs to the other side. Scramble the eggs until cooked, then mix them with the protein.
+Add diced vegetables (carrots, peas, corn, bell peppers, and/or green onions) and cook until they are tender.
+Add the cooked rice to the pan and stir to combine with the vegetables and protein.
+Add soy sauce, oyster sauce, and sesame oil to the pan, stirring until the rice is evenly coated and the ingredients are well combined.
+Continue to stir-fry the rice for a few more minutes until it is heated through and slightly crispy.
+Serve hot, garnished with fresh herbs like cilantro or parsley, and enjoy!"
    ]
 }
 ```
 
-- Error response: Couldn't find a Photo with the specified id
+- Error response: Couldn't find a Recipe with the specified id
   - Status Code: 404
   - Headers:
     - Content-Type: application/json
@@ -82,14 +98,14 @@ Returns the details of a spot specified by its id.
 
 ```json
 {
-  "message": "Photo couldn't be found",
+  "message": "Recipe couldn't be found",
   "statusCode": 404
 }
 ```
 
-### - Create a new photo
+### - Create a new recipe
 
-Creates and returns a new photo image
+Creates and returns a new recipe
 
 - Require Authentication: true
 - Request
