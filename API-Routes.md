@@ -112,7 +112,7 @@ Creates and returns a new recipe
 {
   "name": "Gyros",
   "description": "Gyros are made with marinated meat (traditionally lamb or beef) cooked on a vertical spit and served in a warm pita with veggies and tzatziki.",
-  "img_url": "image url"
+  "imgUrl": "image url"
 }
 ```
 
@@ -125,14 +125,12 @@ Creates and returns a new recipe
 ```json
 {
   "id": 1,
-  "user_id": 1,
-  "title": "DogsAndCats",
-  "description": "nice animals",
-  "city": "Los Angeles",
-  "state": "California",
-  "country": "USA",
-  "img_url": "supercoolurlhere.com"
-  "created_at": "02/02/2023"
+  "userId": 1,
+  "recipeId": 1,
+  "name": "Gyros",
+  "description": "Gyros are made with marinated meat (traditionally lamb or beef) cooked on a vertical spit and served in a warm pita with veggies and tzatziki.",
+  "imgUrl": "image url"
+  "createdAt": "04/12/2022"
 }
 ```
 
@@ -148,36 +146,31 @@ Creates and returns a new recipe
   "message": "Validation Error",
   "statusCode": 400,
   "errors": {
-    "title": "Photo title must be less than 50 characters",
-    "city": "City is required",
-    "state": "State is required",
-    "country": "Country is required",
-    "description": "Description is required"
+    "name": "Name is required",
+    "description": "Description is required",
+    "imageUrl": "Image is required",
   }
 }
 ```
 
-### - Update/Edit Photo
+### - Update Recipe
 
-Updates and returns an existing photo.
+Updates and returns an existing recipe.
 
 - Require Authentication: true
-- Require proper authorization: Spot must belong to the current user
+- Require proper authorization: Recipe must belong to the current user
 - Request
   - Method: PUT
-  - URL: /api/photos/:photoId
+  - URL: /api/recipes/:recipeId
   - Headers:
     - Content-Type: application/json
   - Body:
 
 ```json
 {
-  "title": "DogsAndCats",
-  "description": "nice animals",
-  "city": "Los Angeles",
-  "state": "California",
-  "country": "USA",
-  "img_url": "newurl.com"
+  "name": "Gyros",
+  "description": "Gyros are made with marinated meat (traditionally lamb or beef) cooked on a vertical spit and served in a warm pita with veggies and tzatziki.",
+  "imgUrl": "image url"
 }
 ```
 
@@ -190,14 +183,12 @@ Updates and returns an existing photo.
 ```json
 {
   "id": 1,
-  "user_id": 1,
-  "title": "DogsAndCats",
-  "description": "nice animals",
-  "city": "Los Angeles",
-  "state": "California",
-  "country": "USA",
-  "img_url": "newurl.com"
-  "created_at": "02/02/2023"
+  "userId": 1,
+  "recipeId": 1,
+  "name": "Gyros",
+  "description": "Gyros are made with marinated meat (traditionally lamb or beef) cooked on a vertical spit and served in a warm pita with veggies and tzatziki.",
+  "imgUrl": "image url"
+  "createdAt": "04/12/2022"
 }
 ```
 
@@ -213,16 +204,14 @@ Updates and returns an existing photo.
   "message": "Validation Error",
   "statusCode": 400,
   "errors": {
-    "title": "Photo title must be less than 50 characters",
-    "city": "City is required",
-    "state": "State is required",
-    "country": "Country is required",
-    "description": "Description is required"
+    "name": "Name is required",
+    "description": "Description is required",
+    "imageUrl": "Image is required",
   }
 }
 ```
 
-- Error response: Couldn't find a photo with the specified id
+- Error response: Couldn't find a recipe with the specified id
 
   - Status Code: 404
   - Headers:
@@ -231,20 +220,20 @@ Updates and returns an existing photo.
 
   ```json
   {
-    "message": "Photo couldn't be found",
+    "message": "Recipe couldn't be found",
     "statusCode": 404
   }
   ```
 
-### - Delete a Photo
+### - Delete a Recipe
 
-Deletes an existing photo.
+Deletes an existing recipe.
 
 - Require Authentication: true
-- Require proper authorization: Photo must belong to the current user
+- Require proper authorization: Recipe must belong to the current user
 - Request
   - Method: DELETE
-  - URL:/api/photos/:photoId
+  - URL:/api/recipes/:recipeId
   - Body: none
 - Successful Response
 
@@ -261,72 +250,29 @@ Deletes an existing photo.
     }
     ```
 
-- Error response: Couldn't find a Photo with the specified id
+- Error response: Couldn't find a Recipe with the specified id
   - Status Code: 404
   - Headers:
     - Content-Type: application/json
   - Body:
   ```json
   {
-    "message": "Photo couldn't be found",
+    "message": "Recipe couldn't be found",
     "statusCode": 404
   }
   ```
 
 ---
-## Comments
+## Reviews
 
-### - Get all Comments of the Current User
+### - Get all Reviews by a Recipe's id
 
-Returns all comments of the current user
-
-- Require Authentication: true
-- Request
-  - Method: GET
-  - URL: /api/comments/current
-  - Body: none
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "Comments": [
-      {
-        "id": 1,
-        "user_id": 1,
-        "photo_id": 1,
-        "comment": "What an awesome photo!"
-        "created_at": "04/15/2021",
-        "User": {
-          "id": 1,
-          "firstName": "Jane",
-          "lastName": "Doe",
-        },
-        "Photos": {
-          "id": 1,
-          "user_id": 1,
-          "title": "DogsAndCats",
-          "description": "nice animals",
-          "city": "Los Angeles",
-          "state": "California",
-          "country": "United States"
-          "img_url": "!!REPLACE WITH S3 BUCKET!!",
-        },
-      }
-    ]
-  }
-  ```
-
-### - Get all Comments by a Photo's id
-
-Returns all comments by photo's id
+Returns all reviews by recipe's id
 
 - Require Authentication: false
 - Request
   - Method: GET
-  - URL: /api/photos/:photoId/comments
+  - URL: /api/recipes/:recipeId/reviews
   - Body: none
 - Successful Response
   - Status Code: 200
@@ -335,13 +281,15 @@ Returns all comments by photo's id
   - Body:
   ```json
   {
-    "Comments": [
+    "Reviews": [
       {
         "id": 1,
-        "user_id": 1,
-        "photo_id": 1,
-        "comment": "What an awesome photo!"
-        "created_at": "04/15/2021",
+        "userId": 1,
+        "recipeId": 1,
+        "stars": 5,
+        "location": "Los Angeles, CA",
+        "review": "This was a delicious recipe to make.",
+        "createdAt": "08/11/2021",
         "User": {
         "id": 1,
         "firstName": "Jane",
@@ -351,30 +299,32 @@ Returns all comments by photo's id
     ]
   }
   ```
-Error response: Couldn't find a Photo with the specified id
+Error response: Couldn't find a Recipe with the specified id
   - Status Code: 404
   - Headers:
     - Content-Type: application/json
   * Body:
   ```json
   {
-    "message": "Photo couldn't be found",
+    "message": "Recipe couldn't be found",
     "statusCode": 404
   }
   ```
 
-### - Create a Comment for a Photo based on the Photo's id
+### - Create a Review for a Recipe based on the Recipe's id
 
-Create and return a new comment for a photo specified by id.
+Create and return a new review for a recipe specified by id.
 
 - Require Authentication: true
 - Request
   - Method: POST
-  - URL: /api/photos/:photoId/comments
+  - URL: /api/recipes/:recipeId/reviews
   - Body:
   ```json
   {
-    "comment": "What an awesome photo!"
+    "review": "This was a delicious recipe to make.",
+    "stars": 5,
+    "location": "Los Angeles, CA",
   }
   ```
 - Successful Response
@@ -384,13 +334,13 @@ Create and return a new comment for a photo specified by id.
   - Body:
   ```json
   {
-    "Comments": [
+    "Reviews": [
       {
         "id": 1,
-        "user_id": 1,
-        "photo_id": 1,
-        "comment": "What an awesome photo!"
-        "created_at": "04/15/2021"
+        "userId": 1,
+        "recipeId": 1,
+        "review": "This was a delicious recipe to make.",
+        "createdAt": "08/11/2021"
       }
     ]
   }
@@ -405,37 +355,41 @@ Create and return a new comment for a photo specified by id.
     "message": "Validation error",
     "statusCode": 400,
     "errors": {
-    "comment": "Comment is required"
+    "review": "Review is required",
+    "stars": "Stars must be between 1 and 5",
+    "location": "Location is required"
     }
   }
   ```
 
-  Error response: Couldn't find a Photo with the specified id
+  Error response: Couldn't find a Recipe with the specified id
   - Status Code: 404
   - Headers:
     - Content-Type: application/json
   * Body:
   ```json
   {
-    "message": "Photo couldn't be found",
+    "message": "Recipe couldn't be found",
     "statusCode": 404
   }
   ```
 
 
-### - Edit a Comment
+### - Edit a Review
 
-Update and return an existing comment.
+Update and return an existing review.
 
 - Require Authentication: true
-- Require proper authorization: Comment must belong to the current user
+- Require proper authorization: Review must belong to the current user
 - Request
   - Method: PUT
-  - URL: /api/comments/:commentId
+  - URL: /api/reviews/:reviewId
   - Body:
   ```json
   {
-    "comment": "This photo is super cool."
+    "review": "This was a delicious recipe to make.",
+    "stars": 5,
+    "location": "Los Angeles, CA",
   }
   ```
 - Successful Response
@@ -445,13 +399,13 @@ Update and return an existing comment.
   - Body:
   ```json
   {
-    "Comments": [
+    "Reviews": [
       {
         "id": 1,
-        "user_id": 1,
-        "photo_id": 1,
-        "comment": "This photo is super cool."
-        "created_at": "04/15/2021"
+        "userId": 1,
+        "recipeId": 1,
+        "review": "This was a delicious recipe to make.",
+        "createdAt": "08/11/2021"
       }
     ]
   }
@@ -467,32 +421,34 @@ Update and return an existing comment.
     "message": "Validation error",
     "statusCode": 400,
     "errors": {
-    "comment": "Comment is required"
+    "review": "Review is required",
+    "stars": "Stars must be between 1 and 5",
+    "location": "Location is required"
     }
   }
   ```
 
- Error response: Couldn't find a Comment with the specified id
+ Error response: Couldn't find a Review with the specified id
   - Status Code: 404
   - Headers:
     - Content-Type: application/json
   * Body:
   ```json
   {
-    "message": "Comment couldn't be found",
+    "message": "Review couldn't be found",
     "statusCode": 404
   }
   ```
 
-### - Delete a Comment
+### - Delete a Review
 
-Delete an existing comment.
+Delete an existing review.
 
 - Require Authentication: true
-- Require proper authorization: Comment must belong to the current user
+- Require proper authorization: Review must belong to the current user
 - Request
   - Method: DELETE
-  - URL: /api/comments/:commentId
+  - URL: /api/reviews/:reviewId
   - Body: none
 - Successful Response
   - Status Code: 200
@@ -506,509 +462,14 @@ Delete an existing comment.
   }
   ```
 
-  Error response: Couldn't find a Comment with the specified id
+  Error response: Couldn't find a Review with the specified id
   - Status Code: 404
   - Headers:
     - Content-Type: application/json
   * Body:
   ```json
   {
-    "message": "Comment couldn't be found",
+    "message": "Review couldn't be found",
     "statusCode": 404
-  }
-  ```
-
----
-
-## Albums
-
-### - Get details from album by album id
-
-Returns photos from an album by album Id
-
-- Require Authentication: false
-- Request
-  - Method: GET
-  - URL: /api/album/:albumId
-  - Body: none
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "id": 1,
-    "album_name": "DogsAndCats"
-    "photos": [
-      {
-        "id": 1,
-        "user_id": 1,
-        "title": "DogsAndCats",
-        "description": "nice animals",
-        "city": "Los Angeles",
-        "state": "California",
-        "country": "United States"
-        "img_url": "!!REPLACE WITH S3 BUCKET!!",
-        "createdAt": "02/02/2023"
-      }
-    ]
-
-  }
-  ```
-
-* Error response: Couldn't find an Album with the specified id
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```
-  {
-    "message": "Album couldn't be found",
-    "statusCode": 404
-  }
-  ```
-
-### - Get all Albums
-
-Returns photos from an album by album Id
-
-- Require Authentication: false
-- Request
-  - Method: GET
-  - URL: /api/albums
-  - Body: none
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "Albums": [
-      {
-        "album_name": "DogsAndCats"
-        "id": 1
-      }
-    ]
-  }
-  ```
-
-### - Create an album
-
-Creates an empty album
-
-- Require Authentication: true
-- Request
-
-  - Method: POST
-  - URL: /api/albums
-  - Body:
-
-  ```json
-  {
-    "album_name": "DogsAndCats"
-  }
-  ```
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-  ```json
-  {
-    "id": 1,
-    "album_name": "DogsAndCats"
-    "photos": []
-  }
-  ```
-
-- Error Response: Body validation error
-  - Status Code: 400
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "message": "Validation Error",
-    "statusCode": 400,
-    "errors": {
-      "name": "Name must be 60 characters or less"
-    }
-  }
-  ```
-
-### - Add photo(s) to album
-
-Add photo to an album by photo id
-
-- Require Authentication: true
-- Require proper authorization: Current User must be the owner of album and owner of photos
-- Request
-
-  - Method: PUT
-  - URL: /api/albums/:albumId
-  - Body:
-
-  ```json
-  {
-    "photoId": 1
-  }
-  ```
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-  ```json
-  {
-    "message": "Successfully Added"
-  }
-  ```
-
-- Error Response
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-  ```json
-  {
-    "message": "Couldn't find photo with the specified id"
-  }
-  ```
-
-- Authentication Error Response
-  - Status Code: 403
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "message": "Forbidden"
-  }
-  ```
-
-### - Delete an album
-
-Delete an album by id
-
-- Require Authentication: true
-- Require proper authorization: Current User must be the owner of album
-- Request
-
-  - Method: DELETE
-  - URL: /api/albums/:albumId
-  - Body: none
-
-  ```json
-  {
-    "album_name": "DogsAndCats"
-  }
-  ```
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-  ```json
-  {
-    "message": "Successfully Deleted"
-  }
-  ```
-
-- Error Response
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-  ```json
-  {
-    "message": "Couldn't find album with the specified id"
-  }
-  ```
-
-- Authentication Error Response
-  - Status Code: 403
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```
-  {
-    "message": "Forbidden"
-  }
-  ```
-
----
-
-## Tags
-
-### - Get all tags
-
-Returns all the Tags
-
-- Require Authentication: false
-- Request
-  - Method: GET
-  - URL: /api/tags
-  - Body: none
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "Tags": [
-      {
-        "id": 1,
-        "tag_name": "Funny",
-      },
-      {
-        "id": 2,
-        "tag_name": "Romantic",
-      }
-    ]
-  }
-  ```
-
-### - Get all tags attatched to an photo
-
-Returns all the Tags for one photo
-
-- Require Authentication: false
-- Request
-  - Method: GET
-  - URL: /api/photos/:photoId/tags
-  - Body: none
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "PhotoId": 5
-    "Tags": [
-      {
-        "id": 1,
-        "tag_name": "Funny",
-      },
-      {
-        "id": 2,
-        "tag_name": "Romantic",
-      }
-    ]
-  }
-
-* Error response: Couldn't find a Photo with the specified id
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "Photo couldn't be found",
-    "statusCode": 404
-  }
-  ```
-
-
-### - Get tag by id
-
-Returns the Tag by the associated Tag Id
-
-- Require Authentication: false
-- Request
-  - Method: GET
-  - URL: /api/tags/:tagId
-  - Body: none
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "id": 1,
-    "tag_name": "Funny",
-  }
-  ```
-
-* Error response: Coulnd't find a Tag with the specified id
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "Tag couldn't be found",
-    "statusCode": 404
-  }
-  ```
-
-### - Create a new tag
-
-Creates a new tag
-
-- Require Authentication: True
-- Request
-  - Method: POST
-  - URL: /api/tags
-  - Body:
-  ```json
-  {
-    "tag_name": "Stunning",
-  }
-  ```
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "id": 3,
-    "tag_name": "Stunning",
-  }
-  ```
-
-* Error response: That tag already exists
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "That Tag already exists",
-    "statusCode": 400
-  }
-  ```
-### - Add a tag to a photo
-
-Adds a tag to a photo
-
-- Require Authentication: True
-- Require proper authorization: Photo must belong to the current user
-- Request
-  - Method: POST
-  - URL: /api/photos/:photoId/tags/:tagId
-  - Body: None
-
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "message": "Tag successfully added",
-    "statusCode": 200
-  }
-  ```
-
-
-* Error response: Couldn't find a Tag with the specified id
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "Tag couldn't be found",
-    "statusCode": 404
-  }
-  ```
-* Error response: Tag already attached to photo
-  - Status Code: 500
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "Tag already attached to photo",
-    "statusCode": 500
-  }
-  ```
-
-* Error response: Couldn't find a Photo with the specified id
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "Photo couldn't be found",
-    "statusCode": 404
-  }
-  ```
-
-### - Remove a tag from a photo
-
-Remove a tag from a photo
-
-- Require Authentication: True
-- Require proper authorization: Photo must belong to the current user
-- Request
-  - Method: DELETE
-  - URL: /api/photos/:photoId/tags/:tagId
-  - Body: None
-
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-  ```json
-  {
-    "message": "Tag successfully removed",
-    "statusCode": 200
-  }
-  ```
-
-* Error response: Couldn't find a Tag with the specified id
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "Tag couldn't be found",
-    "statusCode": 404
-  }
-  ```
-
-* Error response: Couldn't find a Photo with the specified id
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "Photo couldn't be found",
-    "statusCode": 404
-  }
-  ```
-* Error response: Tag exists but is not attached to photo
-  - Status Code: 400
-  - Headers:
-    - Content-Type: application/json
-  * Body:
-  ```json
-  {
-    "message": "Tag not attatched to photo",
-    "statusCode": 400
   }
   ```
