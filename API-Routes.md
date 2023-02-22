@@ -103,19 +103,16 @@ Creates and returns a new recipe
 - Request
 
   - Method: POST
-  - URL:/api/photos
+  - URL:/api/recipes
   - Headers:
     - Content-Type: application/json
   - Body:
 
 ```json
 {
-  "title": "DogsAndCats",
-  "description": "nice animals",
-  "city": "Los Angeles",
-  "state": "California",
-  "country": "USA",
-  "img_url": "supercoolurlhere.com"
+  "name": "Gyros",
+  "description": "Gyros are made with marinated meat (traditionally lamb or beef) cooked on a vertical spit and served in a warm pita with veggies and tzatziki.",
+  "img_url": "image url"
 }
 ```
 
