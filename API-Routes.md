@@ -86,6 +86,7 @@ Add the cooked rice to the pan and stir to combine with the vegetables and prote
 Add soy sauce, oyster sauce, and sesame oil to the pan, stirring until the rice is evenly coated and the ingredients are well combined.
 Continue to stir-fry the rice for a few more minutes until it is heated through and slightly crispy.
 Serve hot, garnished with fresh herbs like cilantro or parsley, and enjoy!"
+    }
    ]
 }
 ```
